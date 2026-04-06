@@ -1,0 +1,2103 @@
+local Libary = loadstring(game:HttpGet("https://raw.githubusercontent.com/kllooep/Fjjzxda6/refs/heads/main/DovEn529"))()
+
+local Window = Libary:MakeWindow({
+    Title = "Electronics Hub",
+    SubTitle = "Brocafhen RP",
+    LoadText = "",
+    Flags = ""
+})
+Window:AddMinimizeButton({
+    Button = { Image = "rbxassetid://111200015440938", BackgroundTransparency = 0 },
+    Corner = { CornerRadius = UDim.new(35, 1) },
+})
+
+local infoTab = Window:MakeTab({ "حقوق", "info" })
+
+infoTab:AddDiscordInvite({
+    Name = "Electronics Hub",
+    Description = "",
+    Logo = "rbxassetid://111200015440938",
+    Invite = "",
+})
+
+infoTab:AddSection({ "Electronics Hub" })
+infoTab:AddParagraph({ "اذا تبوك سكربتي حض حضك اطيحها ابن كحبه" })
+infoTab:AddParagraph({ "تواصل وي صاحب سكربت تيك .2359966 ", "استمتع ب سكربت يا عسل يا قمر" })
+
+local args = {
+"RolePlayName",
+"Electronics Hub(v.3.6)"
+}
+game:GetService("ReplicatedStorage"):WaitForChild("RE"):WaitForChild("1RPNam1eTex1t"):FireServer(unpack(args))
+local args = {
+"PickingRPNameColor",
+Color3.fromRGB(100, 200, 255)
+}
+game:GetService("ReplicatedStorage"):WaitForChild("RE"):WaitForChild("1RPNam1eColo1r"):FireServer(unpack(args))
+local args = {
+"RolePlayBio",
+"افضل سكربت"
+}
+game:GetService("ReplicatedStorage"):WaitForChild("RE"):WaitForChild("1RPNam1eTex1t"):FireServer(unpack(args))
+
+wait(0.1)
+game.StarterGui:SetCore("SendNotification", {
+    Title = "Electronics Hub";
+    Text = "تم تفعيل سكربت"; -- ARAB TEAM
+    Duration = 5;
+})
+
+wait(0.1)
+game.StarterGui:SetCore("SendNotification", {
+    Title = "Electronics Hub";
+    Text = "احذرو تقليد‼️"; -- ARAB TEAM
+    Duration = 5;
+})
+
+local TabNuke = Window:MakeTab({"Skybox", "cloud"})
+
+TabNuke:AddSection({"Nuke"})
+
+local skyboxEnabled = false
+local skyboxTrack = nil
+local rigidTrack = nil
+local savedNukeBody = {}
+
+local function stopAllAnimations()
+    if rigidTrack then
+        pcall(function()
+            rigidTrack:Stop()
+            rigidTrack:Destroy()
+        end)
+        rigidTrack = nil
+    end
+    
+    if skyboxTrack then
+        pcall(function()
+            skyboxTrack:Stop()
+            skyboxTrack:Destroy()
+        end)
+        skyboxTrack = nil
+    end
+    
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    if character then
+        local humanoid = character:FindFirstChild("Humanoid")
+        if humanoid then
+            local animator = humanoid:FindFirstChild("Animator")
+            if animator then
+                for _, track in pairs(animator:GetPlayingAnimationTracks()) do
+                    if track.Animation then
+                        local animId = track.Animation.AnimationId
+                        if animId == "rbxassetid://70883871260184" or animId == "rbxassetid://3695333486" then
+                            pcall(function()
+                                track:Stop()
+                            end)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+TabNuke:AddToggle({
+    Name = "Nuke",
+    Default = false,
+    Callback = function(value)
+        skyboxEnabled = value
+        
+        if value then
+            local player = game.Players.LocalPlayer
+            local character = player.Character
+            
+            if character then
+                local humanoid = character:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    local description = humanoid:GetAppliedDescription()
+                    
+                    savedNukeBody = {
+                        Torso = description.Torso,
+                        RightArm = description.RightArm,
+                        LeftArm = description.LeftArm,
+                        RightLeg = description.RightLeg,
+                        LeftLeg = description.LeftLeg,
+                        Head = description.Head
+                    }
+                    
+                    task.wait(0.2)
+                    
+                    local args = {
+                        [1] = 123402086843885,
+                        [2] = 100839513065432,
+                        [3] = 78300682916056,
+                        [4] = 86276701020724,
+                        [5] = 78409653958165,
+                        [6] = 15093053680
+                    }
+                    
+                    pcall(function()
+                        game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(args)
+                    end)
+                    
+                    task.wait(0.3)
+                    
+                    local newAnim = Instance.new("Animation")
+                    newAnim.AnimationId = "rbxassetid://70883871260184"
+                    
+                    skyboxTrack = humanoid:LoadAnimation(newAnim)
+                    skyboxTrack.Priority = Enum.AnimationPriority.Action4
+                    skyboxTrack:Play(0.1, 1, 0.01)
+                    
+                    task.wait(0.5)
+                    
+                    local plankAnim = Instance.new("Animation")
+                    plankAnim.AnimationId = "rbxassetid://3695333486"
+                    rigidTrack = humanoid:LoadAnimation(plankAnim)
+                    rigidTrack.Priority = Enum.AnimationPriority.Movement
+                    rigidTrack:Play(0.1, 1, 0)
+                end
+            end
+        else
+            stopAllAnimations()
+            
+            task.wait(0.2)
+            
+            if next(savedNukeBody) then
+                local player = game.Players.LocalPlayer
+                local character = player.Character
+                
+                if character then
+                    local humanoid = character:FindFirstChildOfClass("Humanoid")
+                    if humanoid then
+                        local restoreBody = {
+                            [1] = savedNukeBody.Torso,
+                            [2] = savedNukeBody.RightArm,
+                            [3] = savedNukeBody.LeftArm,
+                            [4] = savedNukeBody.RightLeg,
+                            [5] = savedNukeBody.LeftLeg,
+                            [6] = savedNukeBody.Head
+                        }
+                        
+                        local args = {
+                            [1] = restoreBody
+                        }
+                        
+                        pcall(function()
+                            game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(unpack(args))
+                        end)
+                        
+                        savedNukeBody = {}
+                    end
+                end
+            end
+        end
+    end
+})
+
+local nukeFlashEnabled = false
+local nukeFlashTrack = nil
+local flashRigidTrack = nil
+local savedNukeFlashBody = {}
+
+local function stopFlashAnimations()
+    if flashRigidTrack then
+        pcall(function()
+            flashRigidTrack:Stop()
+            flashRigidTrack:Destroy()
+        end)
+        flashRigidTrack = nil
+    end
+    
+    if nukeFlashTrack then
+        pcall(function()
+            nukeFlashTrack:Stop()
+            nukeFlashTrack:Destroy()
+        end)
+        nukeFlashTrack = nil
+    end
+end
+
+TabNuke:AddToggle({
+    Name = "Nuke FlashBack",
+    Default = false,
+    Callback = function(value)
+        nukeFlashEnabled = value
+        
+        if value then
+            local player = game.Players.LocalPlayer
+            local character = player.Character
+            
+            if character then
+                local humanoid = character:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    local description = humanoid:GetAppliedDescription()
+                    
+                    savedNukeFlashBody = {
+                        Torso = description.Torso,
+                        RightArm = description.RightArm,
+                        LeftArm = description.LeftArm,
+                        RightLeg = description.RightLeg,
+                        LeftLeg = description.LeftLeg,
+                        Head = description.Head
+                    }
+                    
+                    task.wait(0.2)
+                    
+                    local args = {
+                        [1] = 123402086843885,
+                        [2] = 100839513065432,
+                        [3] = 78300682916056,
+                        [4] = 86276701020724,
+                        [5] = 78409653958165,
+                        [6] = 15093053680
+                    }
+                    
+                    pcall(function()
+                        game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(args)
+                    end)
+                    
+                    task.wait(0.3)
+                    
+                    local newAnim = Instance.new("Animation")
+                    newAnim.AnimationId = "rbxassetid://70883871260184"
+                    
+                    nukeFlashTrack = humanoid:LoadAnimation(newAnim)
+                    nukeFlashTrack.Priority = Enum.AnimationPriority.Action4
+                    nukeFlashTrack:Play(0.1, 1, 1)
+                    
+                    task.wait(0.1)
+                    nukeFlashTrack:AdjustSpeed(5)
+                    
+                    task.wait(0.3)
+                    
+                    local plankAnim = Instance.new("Animation")
+                    plankAnim.AnimationId = "rbxassetid://3695333486"
+                    flashRigidTrack = humanoid:LoadAnimation(plankAnim)
+                    flashRigidTrack.Priority = Enum.AnimationPriority.Movement
+                    flashRigidTrack:Play(0.1, 1, 0)
+                end
+            end
+        else
+            stopFlashAnimations()
+            
+            task.wait(0.2)
+            
+            if next(savedNukeFlashBody) then
+                local player = game.Players.LocalPlayer
+                local character = player.Character
+                
+                if character then
+                    local humanoid = character:FindFirstChildOfClass("Humanoid")
+                    if humanoid then
+                        local restoreBody = {
+                            [1] = savedNukeFlashBody.Torso,
+                            [2] = savedNukeFlashBody.RightArm,
+                            [3] = savedNukeFlashBody.LeftArm,
+                            [4] = savedNukeFlashBody.RightLeg,
+                            [5] = savedNukeFlashBody.LeftLeg,
+                            [6] = savedNukeFlashBody.Head
+                        }
+                        
+                        local args = {
+                            [1] = restoreBody
+                        }
+                        
+                        pcall(function()
+                            game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(unpack(args))
+                        end)
+                        
+                        savedNukeFlashBody = {}
+                    end
+                end
+            end
+        end
+    end
+})
+
+TabNuke:AddSection({"Skybox FE"})
+
+TabNuke:AddDropdown({
+    Name = "Camisas",
+    Options = {
+        "Scary",
+        "Hacker",
+        "Anonymous"
+    },
+    Callback = function(Selected)
+        local shirtId = nil
+        
+        if Selected == "Scary" then 
+            shirtId = 239959578
+        elseif Selected == "Hacker" then 
+            shirtId = 9567541545
+        elseif Selected == "Anonymous" then 
+            shirtId = 733789773
+        end
+        
+        if shirtId then
+            local args = {shirtId}
+            pcall(function()
+                game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("WearShirt"):InvokeServer(unpack(args))
+            end)
+        end
+    end
+})
+
+TabNuke:AddTextBox({
+    Name = "ID da Camisa",
+    PlaceholderText = "Insira o ID da camisa",
+    Callback = function(Value)
+        local shirtId = tonumber(Value)
+        if shirtId then
+            local args = {shirtId}
+            pcall(function()
+                game:GetService("ReplicatedStorage"):WaitForChild("Remotes"):WaitForChild("WearShirt"):InvokeServer(unpack(args))
+            end)
+        end
+    end
+})
+
+_G.SkyboxActive = _G.SkyboxActive or false
+_G.CurrentTrack = _G.CurrentTrack or nil
+_G.RigidTrack = _G.RigidTrack or nil
+_G.savedBodyParts = _G.savedBodyParts or {}
+
+local SkyboxActive = _G.SkyboxActive
+local CurrentTrack = _G.CurrentTrack
+local RigidTrack = _G.RigidTrack
+local savedBodyParts = _G.savedBodyParts
+
+local function stopSkyboxAnimations()
+    if _G.RigidTrack then
+        pcall(function()
+            _G.RigidTrack:Stop()
+            _G.RigidTrack:Destroy()
+        end)
+        _G.RigidTrack = nil
+    end
+    
+    if _G.CurrentTrack then
+        pcall(function()
+            _G.CurrentTrack:Stop()
+            _G.CurrentTrack:Destroy()
+        end)
+        _G.CurrentTrack = nil
+    end
+    
+    local player = game.Players.LocalPlayer
+    local character = player.Character
+    if character then
+        local humanoid = character:FindFirstChild("Humanoid")
+        if humanoid then
+            local animator = humanoid:FindFirstChild("Animator")
+            if animator then
+                for _, track in pairs(animator:GetPlayingAnimationTracks()) do
+                    if track.Animation then
+                        local animId = track.Animation.AnimationId
+                        if animId == "rbxassetid://70883871260184" or animId == "rbxassetid://3695333486" then
+                            pcall(function()
+                                track:Stop()
+                            end)
+                        end
+                    end
+                end
+            end
+        end
+    end
+end
+
+TabNuke:AddToggle({
+    Name = "Skybox",
+    Default = _G.SkyboxActive or false,
+    Callback = function(value)
+        _G.SkyboxActive = value
+        
+        if value then
+            local player = game.Players.LocalPlayer
+            local character = player.Character
+            
+            if character then
+                local humanoid = character:FindFirstChildOfClass("Humanoid")
+                if humanoid then
+                    local description = humanoid:GetAppliedDescription()
+                    
+                    _G.savedBodyParts = {
+                        Torso = description.Torso,
+                        RightArm = description.RightArm,
+                        LeftArm = description.LeftArm,
+                        RightLeg = description.RightLeg,
+                        LeftLeg = description.LeftLeg,
+                        Head = description.Head
+                    }
+                    
+                    task.wait(0.2)
+                    
+                    local yourBody = {
+                        [1] = 100839513065432,
+                        [2] = nil,
+                        [3] = nil,
+                        [4] = nil,
+                        [5] = nil,
+                        [6] = nil
+                    }
+                    
+                    local args = {
+                        [1] = yourBody
+                    }
+                    
+                    pcall(function()
+                        game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(unpack(args))
+                    end)
+                    
+                    task.wait(0.3)
+                    
+                    local newAnim = Instance.new("Animation")
+                    newAnim.AnimationId = "rbxassetid://70883871260184"
+                    
+                    _G.CurrentTrack = humanoid:LoadAnimation(newAnim)
+                    _G.CurrentTrack.Priority = Enum.AnimationPriority.Action4
+                    _G.CurrentTrack:Play(0.1, 1, 0.01)
+                    
+                    task.wait(0.5)
+                    
+                    local PlankingId = "rbxassetid://3695333486"
+                    local plankAnim = Instance.new("Animation")
+                    plankAnim.AnimationId = PlankingId
+                    _G.RigidTrack = humanoid:LoadAnimation(plankAnim)
+                    _G.RigidTrack.Priority = Enum.AnimationPriority.Movement
+                    _G.RigidTrack:Play(0.1, 1, 0)
+                end
+            end
+        else
+            stopSkyboxAnimations()
+            
+            task.wait(0.2)
+            
+            if next(_G.savedBodyParts) then
+                local player = game.Players.LocalPlayer
+                local character = player.Character
+                
+                if character then
+                    local humanoid = character:FindFirstChildOfClass("Humanoid")
+                    if humanoid then
+                        local restoreBody = {
+                            [1] = _G.savedBodyParts.Torso,
+                            [2] = _G.savedBodyParts.RightArm,
+                            [3] = _G.savedBodyParts.LeftArm,
+                            [4] = _G.savedBodyParts.RightLeg,
+                            [5] = _G.savedBodyParts.LeftLeg,
+                            [6] = _G.savedBodyParts.Head
+                        }
+                        
+                        local args = {
+                            [1] = restoreBody
+                        }
+                        
+                        pcall(function()
+                            game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(unpack(args))
+                        end)
+                        
+                        _G.savedBodyParts = {}
+                    end
+                end
+            end
+        end
+    end
+})
+
+local FunTab = Window:MakeTab({"متعه", "rbxassetid://105212753583689"})
+
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local Workspace = game:GetService("Workspace")
+local Camera = Workspace.CurrentCamera 
+local LocalPlayer = Players.LocalPlayer
+
+local stalkFOVdeg = 160      
+local fugaMaxDistancia = 65    
+local maxStalkDistance = 65   
+local stalkBehindDistance = 2.5 
+
+local destroyed = false
+local stalking = false
+local viewingTarget = false     
+local stalkConn = nil
+local viewConn = nil            
+local stalkTarget = nil         
+local viewTarget = nil          
+local selectedPlayer = nil      
+local TPToggle = false
+local TPTool = nil
+
+local character
+local hrp
+local hum
+
+local function updateCharacter()
+    character = LocalPlayer.Character
+    if character then
+        hrp = character:WaitForChild("HumanoidRootPart")
+        hum = character:FindFirstChildOfClass("Humanoid")
+    else
+        hrp = nil
+        hum = nil
+    end
+end
+
+updateCharacter()
+
+local function waitForCharacter()
+    if not character or not hrp or not hum then
+        updateCharacter()
+    end
+    
+    while not character or not hrp or not hum do
+        wait(0.1)
+        updateCharacter()
+    end
+end
+
+LocalPlayer.CharacterAdded:Connect(function(newCharacter)
+    task.wait(1)
+    updateCharacter()
+end)
+
+local function pickNearestPlayer()
+    waitForCharacter()
+    
+    local nearestPlayer = nil
+    local minDistance = math.huge
+
+    if not hrp then return nil end 
+
+    for _, pl in ipairs(Players:GetPlayers()) do
+        if pl ~= LocalPlayer and pl.Character and pl.Character:FindFirstChild("HumanoidRootPart") and pl.Character:FindFirstChildOfClass("Humanoid") and pl.Character:FindFirstChildOfClass("Humanoid").Health > 0 then
+            local targetHRP = pl.Character.HumanoidRootPart
+            local distance = (hrp.Position - targetHRP.Position).Magnitude
+
+            if distance < minDistance then
+                minDistance = distance
+                nearestPlayer = pl
+            end
+        end
+    end
+
+    return nearestPlayer
+end
+
+local function setStalkerState(isStalking)
+    waitForCharacter()
+    
+    if not character or not hrp then return end
+
+    local transparencyValue = 0 
+    local canCollideValue = not isStalking         
+
+    for _, part in ipairs(character:GetDescendants()) do
+        if part:IsA("BasePart") or part:IsA("Decal") or part:IsA("SpecialMesh") then
+            if part.Name ~= "HumanoidRootPart" then 
+                pcall(function() part.LocalTransparencyModifier = transparencyValue end) 
+            end
+            pcall(function() part.CanCollide = canCollideValue end) 
+        elseif part:IsA("Shirt") or part:IsA("Pants") then
+            pcall(function() part.Transparency = transparencyValue end)
+        end
+    end
+
+    if hum then
+        hum.PlatformStand = false
+    end
+end
+
+local function getSafeCFrame(desiredPosition, currentCFrame)
+    local TP_CHECK_HEIGHT = 100     
+    local TP_RAY_LENGTH = 200       
+    
+    local rayOrigin = Vector3.new(desiredPosition.X, desiredPosition.Y + TP_CHECK_HEIGHT, desiredPosition.Z)
+    local rayDirection = Vector3.new(0, -TP_RAY_LENGTH, 0)
+
+    local rayParams = RaycastParams.new()
+    rayParams.FilterType = Enum.RaycastFilterType.Exclude
+    rayParams.FilterDescendantsInstances = {character} 
+
+    local rayResult = Workspace:Raycast(rayOrigin, rayDirection, rayParams)
+
+    if rayResult then
+        local safeY = rayResult.Position.Y + 2.5 
+
+        local lookVector = currentCFrame.LookVector
+        local upVector = currentCFrame.UpVector
+
+        return CFrame.new(desiredPosition.X, safeY, desiredPosition.Z) * CFrame.fromMatrix(Vector3.new(), lookVector, upVector)
+    else
+        return CFrame.new(desiredPosition.X, desiredPosition.Y, desiredPosition.Z) 
+    end
+end
+
+local function teleportStalk(desiredCFrame, targetHRP)
+    waitForCharacter()
+    
+    if destroyed or not hrp or not targetHRP then return end
+
+    local targetY = targetHRP.Position.Y
+    local finalPosition = Vector3.new(desiredCFrame.X, targetY, desiredCFrame.Z)
+
+    local newCFrame = CFrame.new(finalPosition) * (desiredCFrame - desiredCFrame.Position)
+
+    hrp.CFrame = newCFrame
+end
+
+local function stopView()
+    if not viewingTarget then return end
+
+    viewingTarget = false
+    viewTarget = nil
+
+    if viewConn then
+        viewConn:Disconnect()
+        viewConn = nil
+    end
+
+    if LocalPlayer.Character and LocalPlayer.Character:FindFirstChildOfClass("Humanoid") then
+        Camera.CameraSubject = LocalPlayer.Character:FindFirstChildOfClass("Humanoid")
+    else
+        Camera.CameraType = Enum.CameraType.Custom
+    end
+end
+
+local function startView(pl)
+    waitForCharacter()
+    
+    if destroyed or not pl or not pl.Character or not hrp then return end
+
+    if viewingTarget then 
+        stopView()  
+        if viewTarget == pl then return end
+    end
+
+    local targHum = pl.Character:FindFirstChildOfClass("Humanoid")
+    if not targHum then return end
+
+    viewingTarget = true
+    viewTarget = pl
+
+    Camera.CameraSubject = targHum
+
+    if Camera.CameraType == Enum.CameraType.Scriptable then
+        Camera.CameraType = Enum.CameraType.Custom
+    end
+end
+
+local function stalkLoop() end
+
+local function stopStalk()
+    if not stalking then return end 
+
+    stalking = false
+    stalkTarget = nil
+
+    if character and hum then
+        hum.Health = 0
+    end
+
+    setStalkerState(false)  
+
+    if stalkConn then
+        stalkConn:Disconnect()
+        stalkConn = nil
+    end
+    
+    task.wait(2)
+    updateCharacter()
+end
+
+local function startStalk(pl)
+    waitForCharacter()
+    
+    if destroyed or not pl or not pl.Character or not hrp or not hum then 
+        return 
+    end
+
+    if stalking and stalkTarget == pl then  
+        stopStalk()
+        return 
+    end
+
+    if stalking and stalkTarget ~= pl then  
+        stopStalk() 
+    end
+
+    local targHRP = pl.Character:FindFirstChild("HumanoidRootPart")
+    local targHum = pl.Character:FindFirstChildOfClass("Humanoid")
+    if not (targHRP and targHum and targHum.Health > 0) then 
+        return 
+    end
+
+    stalking = true
+    stalkTarget = pl
+
+    setStalkerState(true)
+
+    local rayParams = RaycastParams.new()
+    rayParams.FilterType = Enum.RaycastFilterType.Exclude
+    local fovCos = math.cos(math.rad(stalkFOVdeg * 0.5))
+
+    if stalkConn then stalkConn:Disconnect() end
+
+    stalkLoop = function()
+        if destroyed or not stalking or not stalkTarget or not stalkTarget.Character or not hrp or not hum then  
+            stopStalk() 
+            return 
+        end
+        
+        if not character or not character.Parent then
+            updateCharacter()
+            if not character then
+                stopStalk()
+                return
+            end
+        end
+        
+        targHRP = stalkTarget.Character:FindFirstChild("HumanoidRootPart")
+        targHum = stalkTarget.Character:FindFirstChildOfClass("Humanoid")
+        if not (targHRP and targHum and targHum.Health > 0) then  
+            stopStalk() 
+            return 
+        end
+
+        local CEILING_CHECK_HEIGHT = 8
+        local targetHeadPos = targHRP.Position + Vector3.new(0, 1.5, 0)
+        local distance = (hrp.Position - targHRP.Position).Magnitude
+
+        local rayCeilingParams = RaycastParams.new()
+        rayCeilingParams.FilterType = Enum.RaycastFilterType.Exclude
+        rayCeilingParams.FilterDescendantsInstances = {stalkTarget.Character, character} 
+
+        local rayCeilingResult = Workspace:Raycast(
+            targetHeadPos,  
+            Vector3.new(0, CEILING_CHECK_HEIGHT, 0),  
+            rayCeilingParams
+        )
+
+        if rayCeilingResult and distance < maxStalkDistance then
+             return
+        end
+
+        if distance > maxStalkDistance then
+            local desiredCFrame = targHRP.CFrame * CFrame.new(0, 0, stalkBehindDistance)
+            teleportStalk(desiredCFrame, targHRP)  
+            return
+        end
+
+        local lookAtTarget = Vector3.new(targHRP.Position.X, hrp.Position.Y, targHRP.Position.Z)
+        local newCFrame = CFrame.new(hrp.Position, lookAtTarget)
+        hrp.CFrame = newCFrame
+
+        local dirToMe = hrp.Position - targHRP.Position
+        if dirToMe.Magnitude > 0.001 then
+
+            local lookVector = targHRP.CFrame.LookVector
+            local targetDirection = dirToMe.Unit 
+            local dot = lookVector:Dot(targetDirection)
+
+            if dot >= fovCos then  
+                local rayMaxRange = 30  
+                if distance > rayMaxRange then return end 
+
+                local headPosition = targHRP.Position + Vector3.new(0, 1.5, 0)  
+                local rayDirection = hrp.Position - headPosition
+
+                rayParams.FilterDescendantsInstances = {stalkTarget.Character, character} 
+
+                local rayResult = Workspace:Raycast(headPosition, rayDirection, rayParams)
+
+                local isStalkerHit = rayResult and rayResult.Instance:IsDescendantOf(character)
+                local isClearPath = not rayResult
+
+                if isStalkerHit or isClearPath then
+                    task.spawn(function()
+                        if destroyed or not stalking or not stalkTarget or not stalkTarget.Character or not hrp then return end
+                        local currHRP = stalkTarget.Character:FindFirstChild("HumanoidRootPart")
+                        if not currHRP then return end
+
+                        pcall(function() stalkConn:Disconnect() end)
+                        stalkConn = nil
+
+                        local offset = Vector3.new(math.random(-fugaMaxDistancia, fugaMaxDistancia), 0, math.random(-fugaMaxDistancia, fugaMaxDistancia))
+                        local desiredFugaPos = currHRP.Position + offset
+
+                        hrp.CFrame = getSafeCFrame(desiredFugaPos, CFrame.new(desiredFugaPos))
+
+                        setStalkerState(true) 
+
+                        stalkConn = RunService.RenderStepped:Connect(stalkLoop)
+                    end)
+                    return  
+                end
+            end
+        end
+    end
+
+    stalkConn = RunService.RenderStepped:Connect(stalkLoop)
+end
+
+local function startRandomStalk()
+    waitForCharacter()
+    
+    if stalking then
+        stopStalk()
+    else
+        local nearest = pickNearestPlayer()
+
+        if not nearest then
+            return
+        end
+
+        startStalk(nearest)
+    end
+end
+
+local function toggleClickTP()
+    waitForCharacter()
+    
+    if TPToggle then
+        if TPTool then
+            TPTool:Destroy()
+            TPTool = nil
+        end
+        TPToggle = false
+    else
+        local mouse = LocalPlayer:GetMouse()
+        local tool = Instance.new("Tool")
+        tool.RequiresHandle = false
+        tool.Name = "Tp tool(Equip to Click TP)"
+
+        tool.Activated:Connect(function()
+            waitForCharacter()
+            if destroyed or not hrp then return end 
+
+            local desiredPos = mouse.Hit.Position
+            local pos = getSafeCFrame(desiredPos, CFrame.new(desiredPos)) 
+
+            hrp.CFrame = pos
+        end)
+
+        tool.AncestryChanged:Connect(function()
+            if not tool.Parent or tool.Parent.Name ~= "Backpack" then
+                if TPToggle then
+                    task.spawn(function()
+                        task.wait(0.1)
+                        if tool and not tool.Parent then 
+                             toggleClickTP() 
+                        end
+                    end)
+                end
+            end
+        end)
+
+        tool.Parent = LocalPlayer.Backpack
+        TPTool = tool
+        TPToggle = true
+    end
+end
+
+
+FunTab:AddSection({Name = "Selecionar Alvo"})
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Remotes = ReplicatedStorage:WaitForChild("Remotes")
+
+local selectedPlayerName = nil
+local dropdownValue = ""
+
+local function getPlayerList()
+    local PlayerNames = {}
+    for _, player in ipairs(Players:GetPlayers()) do
+        if player.Name ~= LocalPlayer.Name then
+            table.insert(PlayerNames, player.Name)
+        end
+    end
+    return PlayerNames
+end
+
+local killDropdown = FunTab:AddDropdown({
+    Name = "Selecionar Jogador",
+    Options = getPlayerList(),
+    Default = "",
+    Callback = function(value)
+        selectedPlayerName = value
+        dropdownValue = value
+        selectedPlayer = Players:FindFirstChild(value)
+    end
+})
+
+local function UpdateDropdown()
+    local tablePlayers = Players:GetPlayers()
+    local newPlayers = {}
+    if killDropdown then
+        for _, player in ipairs(tablePlayers) do
+            if player.Name ~= LocalPlayer.Name then
+                table.insert(newPlayers, player.Name)
+            end
+        end
+        killDropdown:Set(newPlayers)
+        
+        -- Verifica se o jogador selecionado ainda existe
+        if selectedPlayerName and not Players:FindFirstChild(selectedPlayerName) then
+            selectedPlayerName = nil
+            selectedPlayer = nil
+            dropdownValue = ""
+            killDropdown:SetValue("")
+        else
+            -- Mantém o valor selecionado
+            if selectedPlayerName then
+                killDropdown:SetValue(selectedPlayerName)
+            end
+        end
+    end
+end
+
+local function UpdateDropdownManual()
+    local tablePlayers = Players:GetPlayers()
+    local newPlayers = {}
+    if killDropdown then
+        for _, player in ipairs(tablePlayers) do
+            if player.Name ~= LocalPlayer.Name then
+                table.insert(newPlayers, player.Name)
+            end
+        end
+        killDropdown:Set(newPlayers)
+        
+        -- Mantém o valor selecionado se ainda existir
+        if selectedPlayerName and Players:FindFirstChild(selectedPlayerName) then
+            killDropdown:SetValue(selectedPlayerName)
+        else
+            selectedPlayerName = nil
+            selectedPlayer = nil
+            dropdownValue = ""
+            killDropdown:SetValue("")
+        end
+    end
+end
+
+Players.PlayerAdded:Connect(function(pl)
+    task.wait(0.5)
+    UpdateDropdown()
+end)
+
+Players.PlayerRemoving:Connect(function(pl)
+    UpdateDropdown()
+end)
+
+FunTab:AddButton({
+    Name = "Atualizar Player List",
+    Callback = function()
+        UpdateDropdownManual()
+    end
+})
+
+
+FunTab:AddSection("Player Controls")
+
+local viewToggle = FunTab:AddToggle({
+    Name = "View Player",
+    Default = false,
+    Callback = function(Value)
+        if Value then
+            if selectedPlayer then
+                startView(selectedPlayer)
+            else
+                viewToggle:Set(false)
+            end
+        else
+            stopView()
+        end
+    end
+})
+
+local stalkToggle = FunTab:AddToggle({
+    Name = "Stalk Player",
+    Default = false,
+    Callback = function(Value)
+        if Value then
+            if selectedPlayer then
+                startStalk(selectedPlayer)
+            else
+                stalkToggle:Set(false)
+            end
+        else
+            stopStalk()
+        end
+    end
+})
+
+FunTab:AddButton({
+    Name = "Stalk Random Player",
+    Callback = function()
+        startRandomStalk()
+    end
+})
+
+FunTab:AddButton({
+    Name = "Stop All Modes",
+    Callback = function()
+        stopStalk()
+        stopView()
+        viewToggle:Set(false)
+        stalkToggle:Set(false)
+    end
+})
+
+FunTab:AddSection("Teleport Tools")
+
+FunTab:AddButton({
+    Name = "Toggle Click TP",
+    Callback = function()
+        toggleClickTP()
+    end
+})
+
+
+FunTab:AddSection("Settings")
+
+FunTab:AddTextBox({
+    Name = "FOV Angle",
+    Default = tostring(stalkFOVdeg),
+    TextDisappear = false,
+    Callback = function(Value)
+        local num = tonumber(Value)
+        if num and num >= 1 and num <= 180 then
+            stalkFOVdeg = num
+        end
+    end
+})
+
+FunTab:AddTextBox({
+    Name = "Escape Distance",
+    Default = tostring(fugaMaxDistancia),
+    TextDisappear = false,
+    Callback = function(Value)
+        local num = tonumber(Value)
+        if num and num >= 1 then
+            fugaMaxDistancia = num
+        end
+    end
+})
+
+FunTab:AddTextBox({
+    Name = "Stalk Distance",
+    Default = tostring(maxStalkDistance),
+    TextDisappear = false,
+    Callback = function(Value)
+        local num = tonumber(Value)
+        if num and num >= 1 then
+            maxStalkDistance = num
+        end
+    end
+})
+
+FunTab:AddTextBox({
+    Name = "Behind Distance",
+    Default = tostring(stalkBehindDistance),
+    TextDisappear = false,
+    Callback = function(Value)
+        local num = tonumber(Value)
+        if num and num >= 1 then
+            stalkBehindDistance = num
+        end
+    end
+})
+
+
+FunTab:AddSection("Skins")
+
+FunTab:AddButton({
+    Name = "Apply Stalker Skin",
+    Callback = function()
+        local args = {
+            [1] = "Really black"
+        }
+        game:GetService("ReplicatedStorage").Remotes.ChangeBodyColor:FireServer(unpack(args))
+
+        pcall(function()
+            local args = {
+                [1] = {
+                    [1] = 0,
+                    [2] = 0,
+                    [3] = 0,
+                    [4] = 0,
+                    [5] = 0,
+                    [6] = 0
+                }
+            }
+
+            game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(unpack(args))
+
+            local Character = LocalPlayer.Character or LocalPlayer.CharacterAdded:Wait()
+            local Humanoid = Character:FindFirstChildOfClass("Humanoid")
+            if not Humanoid then return end
+
+            local WearRemote = Remotes:WaitForChild("Wear")
+            local WearShirtRemote = Remotes:WaitForChild("WearShirt")
+            local WearPantsRemote = Remotes:WaitForChild("WearPants")
+
+            local Desc = Humanoid:GetAppliedDescription()
+            for _, accessory in ipairs(Desc:GetAccessories(true)) do
+                if accessory.AssetId then
+                    WearRemote:InvokeServer(accessory.AssetId)
+                end
+            end
+
+            local accessoriesToWear = {
+                892265784,
+                892268340,
+                892267099,
+                11417785930,
+                122067820905006,
+                118381289881568,
+                6913613757,
+                9683332649,
+            }
+            for _, id in ipairs(accessoriesToWear) do
+                pcall(function()
+                    WearRemote:InvokeServer(id)
+                end)
+            end
+
+            local shirtsToWear = {}
+            local pantsToWear = {}
+            for _, id in ipairs(shirtsToWear) do
+                WearShirtRemote:InvokeServer(id)
+            end
+            for _, id in ipairs(pantsToWear) do
+                WearPantsRemote:InvokeServer(id)
+            end
+        end)
+    end
+})
+
+
+coroutine.wrap(function()
+    while true do
+        wait(1)
+        
+        local currentChar = LocalPlayer.Character
+        if currentChar ~= character then
+            updateCharacter()
+        end
+        
+        if selectedPlayer and not selectedPlayer.Parent then
+            selectedPlayer = nil
+            selectedPlayerName = nil
+            dropdownValue = ""
+            viewToggle:Set(false)
+            stalkToggle:Set(false)
+            killDropdown:SetValue("")
+            UpdateDropdown()
+        end
+        
+        if not viewingTarget and viewToggle.CurrentValue then
+            viewToggle:Set(false)
+        end
+        if not stalking and stalkToggle.CurrentValue then
+            stalkToggle:Set(false)
+        end
+    end
+end)()
+
+local RE = ReplicatedStorage:WaitForChild("RE")
+
+local Tab = Window:MakeTab({"كل سيرفر", "rbxassetid://121106070017957"})
+
+Tab:AddButton({
+    Name = "Naruto",
+    Desc = "Naruto FE.",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/mxskf/Legal/refs/heads/main/Dboas"))()
+    end
+})
+
+Tab:AddButton({
+    Name = "Batman",
+    Description = "Batman FE.",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/mxskf/Legal/refs/heads/main/Dboas89"))()
+    end
+})
+
+Tab:AddButton({
+    Name = "Sonic.Exe",
+    Description = "Sonic.Exe FE.",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/mxskf/Legal/refs/heads/main/Dboas86"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Panico",
+    Desc = "Pânico FE",
+    Locked = false,
+    Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/BRENOPOOF/yyyyyyyface/refs/heads/main/Main.txt"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Morty",
+    Desc = "Morty FE",
+    Locked = false,
+    Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/repositoryredzlib/Mortyyyyyy/refs/heads/main/Main.txt"))()
+     end
+})
+
+Tab:AddButton({
+    Title = "Rick Sanchez",
+    Desc = "Rick Sanchez FE",
+    Locked = false,
+    Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/BRENOPOOF/rick-Sanchez-/refs/heads/main/Main.txt"))()
+  end
+})
+
+Tab:AddButton({
+    Title = "Cowboy",
+    Desc = "Cowboy FE",
+    Locked = false,
+    Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/BRENOPOOF/wjsj/refs/heads/main/Main.txt"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Guest666 FE",
+    Desc = "Guest666 FE",
+    Locked = false,
+    Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/lyrarepositorio-afk/swsw/refs/heads/main/Main.txt"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Camera De Carro",
+    Desc = "carro no roblox kkj",
+    Locked = false,
+    Callback = function()
+loadstring(game:HttpGet("https://raw.githubusercontent.com/repositoryredzlib/Carfling/refs/heads/main/Main.txt"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Fe vr",
+    Desc = "FE VR",
+    Callback = function()
+        local ReplicatedStorage = game:GetService("ReplicatedStorage")
+        local Players = game:GetService("Players")
+        local player = Players.LocalPlayer
+
+        local noobArms = {84451219120140, 72292903231768}
+
+        local function equipNoobArms()
+            for _, id in ipairs(noobArms) do
+                local success, err = pcall(function()
+                    ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Wear"):InvokeServer(id)
+                end)
+            end
+        end
+
+        equipNoobArms()
+
+        task.delay(6, function()
+            local success, err = pcall(function()
+                loadstring(game:HttpGet("https://raw.githubusercontent.com/randomstring0/Qwerty/refs/heads/main/qwerty45.lua"))()
+            end)
+        end)
+    end
+})
+
+Tab:AddButton({
+    Title = "Obito",
+    Desc = "Obito FE",
+    Locked = false,
+    Callback = function()
+      loadstring(game:HttpGet("https://cdn.authguard.org/virtual-file/c47b8a12ca6c4cef840280dafd893e7d"))()
+    end
+})
+
+Tab:AddButton({
+	Name = "Shadow",
+	Desc = "Shadow FE",
+	Callback = function()
+		pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/267266273ffsfs/Shadow/refs/heads/main/Main.txt"))()
+		end)
+	end
+})
+
+Tab:AddButton({
+	Name = "Goner",
+	Desc = "Executa o Goner fe",
+	Callback = function()
+		pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/lyrarepositorio-afk/GONER/refs/heads/main/Main.txt"))()
+		end)
+	end
+})
+
+Tab:AddButton({
+	Name = "Noly",
+	Desc = "Noly FE",
+	Callback = function()
+		pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/lyrarepositorio-afk/gubby/refs/heads/main/Main.txt"))()
+		end)
+	end
+})
+
+Tab:AddButton({
+	Name = "Tubers",
+	Desc = "Tubers FE",
+	Callback = function()
+		pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/BRENOPOOF/1222/refs/heads/main/Main.txt"))()
+		end)
+	end
+})
+
+Tab:AddButton({
+    Title = "mãozinha",
+    Desc = "mãozinha FE",
+    Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/BRENOPOOF/slafiznotedio/refs/heads/main/Main.txt"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "C00LKIDD",
+    Desc = "C00LKIDD FE",
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/repositoryredzlib/xzzxsx/refs/heads/main/Main.txt"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Emote v2",
+    Desc = "Emotes FREE",
+    Callback = function()
+       loadstring(game:HttpGet("https://raw.githubusercontent.com/Gazer-Ha/Free-emote/refs/heads/main/Delta%20mad%20stuffs"))()
+    end
+})
+
+
+Tab:AddButton({
+	Name = "Herobrine",
+	Desc = "Herobrine FE",
+	Callback = function()
+		pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/lyrarepositorio-afk/hEROBRINE/refs/heads/main/Main.txt"))()
+		end)
+	end
+})
+
+Tab:AddButton({
+    Name = "John doe",
+    Description = "John Doe FE",
+    Callback = function()
+        pcall(function()
+            local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+            local ChangeBodyColor = ReplicatedStorage.Remotes.ChangeBodyColor
+            local ChangeCharacterBody = ReplicatedStorage.Remotes.ChangeCharacterBody
+            local Wear = ReplicatedStorage.Remotes.Wear
+
+            ChangeBodyColor:FireServer("Really black")
+
+            ChangeCharacterBody:InvokeServer({
+                0, 0, 0, 0, 0, 0
+            })
+
+            Wear:InvokeServer(119700638189201)
+            Wear:InvokeServer(82561279414761)
+            Wear:InvokeServer(108099676910294)
+            Wear:InvokeServer(82861921093234)
+            Wear:InvokeServer(124476454384081)
+            Wear:InvokeServer(5319900634)
+            Wear:InvokeServer(5319909330)
+            Wear:InvokeServer(5319922112)
+        end)
+    end
+})
+
+Tab:AddButton({
+	Name = "CARTOON CAT",
+	Description = "CARTOON CAT FE",
+	Callback = function()
+		pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/lyrarepositorio-afk/cartoon-cat/refs/heads/main/Main.txt"))()
+		end)
+	end
+})
+
+Tab:AddButton({
+	Name = "Ominitrix",
+	Desc = "Ominitrix FE",
+	Callback = function()
+		pcall(function()
+			loadstring(game:HttpGet("https://raw.githubusercontent.com/267266273ffsfs/Ominitrix/refs/heads/main/Main.txt"))()
+		end)
+	end
+})
+
+Tab:AddButton({
+    Title = "Kamui",
+    Desc = "Ativa o Kamui (hubzin)",
+    Locked = false,
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/267266273ffsfs/kamui/refs/heads/main/Main.txt"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Jerk",
+    Desc = "Jerk FE",
+    Locked = false,
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/yeahblxr/Scripts/refs/heads/main/Edge.lua"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Emotes fe",
+    Desc = "Emotes fe :)",
+    Locked = false,
+    Callback = function()
+        loadstring(game:HttpGet("https://rawscripts.net/raw/Universal-Script-AFEM-Max-Open-Alpha-50210"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Jeff The Killer",
+    Desc = "Jeff The Killer FE",
+    Locked = false,
+    Callback = function()
+        loadstring(game:HttpGet("https://raw.githubusercontent.com/267266273ffsfs/Jeff/refs/heads/main/Main.txt"))()
+    end
+})
+
+Tab:AddButton({
+    Title = "Minecraft",
+    Desc = "Minecraft no roblox kk",
+    Locked = false,
+    Callback = function()
+        local ReplicatedStorage = game:GetService("ReplicatedStorage")
+
+        task.spawn(function()
+            local WearShirt = ReplicatedStorage.Remotes:FindFirstChild("WearShirt")
+            if WearShirt then
+                pcall(function()
+                    WearShirt:InvokeServer(16512333409)
+                end)
+            end
+
+            task.wait(0.2)
+
+            local ChangeCharacterBody = ReplicatedStorage.Remotes:FindFirstChild("ChangeCharacterBody")
+            if ChangeCharacterBody then
+                pcall(function()
+                    ChangeCharacterBody:InvokeServer({0, 0, 0, 0, 0, 0})
+                end)
+            end
+
+            task.wait(0.2)
+
+            local WearPants = ReplicatedStorage.Remotes:FindFirstChild("WearPants")
+            if WearPants then
+                pcall(function()
+                    WearPants:InvokeServer(16512431524)
+                end)
+            end
+
+            task.wait(0.2)
+
+            local Wear = ReplicatedStorage.Remotes:FindFirstChild("Wear")
+            if Wear then
+                pcall(function()
+                    Wear:InvokeServer(137179147781164)
+                end)
+            end
+
+            task.wait(0.2)
+
+            local ChangeBodyColor = ReplicatedStorage.Remotes:FindFirstChild("ChangeBodyColor")
+            if ChangeBodyColor then
+                pcall(function()
+                    ChangeBodyColor:FireServer("Dark nougat")
+                end)
+            end
+        end)
+
+        local Players = game:GetService("Players")
+        local ReplicatedStorage = game:GetService("ReplicatedStorage")
+        local LocalPlayer = Players.LocalPlayer
+
+        local spawnToolTextures = {
+            "rbxassetid://106513645844271",
+            "rbxassetid://9267155972",
+            "rbxassetid://9267183930",
+            "rbxassetid://9359131807",
+            "rbxassetid://9277770677",
+            "rbxassetid://11547302007",
+            "rbxassetid://7341687607",
+            "rbxassetid://7696392982",
+            "rbxassetid://8677289915",
+            "rbxassetid://9184126359",
+            "rbxassetid://7901287342",
+            "rbxassetid://8677286748",
+            "rbxassetid://8677288274"
+        }
+
+        local function isSpawnedBlock(part)
+            if not part:IsA("Part") then
+                return false
+            end
+            
+            for _, decal in ipairs(part:GetChildren()) do
+                if decal:IsA("Decal") then
+                    for _, textureId in ipairs(spawnToolTextures) do
+                        if decal.Texture == textureId then
+                            return true
+                        end
+                    end
+                end
+            end
+            
+            if part.Name == "Bloco com Fisica" then
+                return true
+            end
+            
+            if part.Size == Vector3.new(3, 3, 3) then
+                return true
+            end
+            
+            return false
+        end
+
+        local function getTargetBlock(mouse)
+            local target = mouse.Target
+            if target and target:IsA("BasePart") and isSpawnedBlock(target) then
+                return target
+            end
+        end
+
+        local function createNotification(title, message)
+            game:GetService("StarterGui"):SetCore("SendNotification", {
+                Title = title,
+                Text = message,
+                Duration = 3
+            })
+        end
+
+        local deleteTool = Instance.new("Tool")
+        deleteTool.Name = "Sword goner"
+        deleteTool.RequiresHandle = true
+        deleteTool.CanBeDropped = true
+
+        local handle = Instance.new("Part")
+        handle.Name = "Handle"
+        handle.Size = Vector3.new(0.1, 0.1, 0.1)
+        handle.Massless = true
+        handle.Anchored = false
+        handle.CanCollide = false
+        handle.Transparency = 0.5
+        handle.Color = Color3.fromRGB(255, 0, 0)
+        local mesh = Instance.new("SpecialMesh", handle)
+        mesh.MeshType = Enum.MeshType.Sphere
+        mesh.Scale = Vector3.new(0.05, 0.05, 0.05)
+        handle.Parent = deleteTool
+
+        deleteTool.Equipped:Connect(function(mouse)
+            local character = deleteTool.Parent
+            if character and character:FindFirstChild("Humanoid") and character.Humanoid.RigType == Enum.HumanoidRigType.R15 then
+                local args = {12780809235}
+                ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Wear"):InvokeServer(unpack(args))
+
+                mouse.Button1Down:Connect(function()
+                    local humanoid = character:FindFirstChildOfClass("Humanoid")
+                    local animator = humanoid and humanoid:FindFirstChildOfClass("Animator")
+                    if animator then
+                        local anim = Instance.new("Animation")
+                        anim.AnimationId = "rbxassetid://2410679501"
+                        local track = animator:LoadAnimation(anim)
+                        track:Play()
+                    end
+
+                    local targetBlock = getTargetBlock(mouse)
+                    if targetBlock then
+                        targetBlock:Destroy()
+                        createNotification("ðŸ—‘ï¸ Bloco Deletado", "Bloco spawnado removido com sucesso!")
+                    else
+                        createNotification("ðŸ’¡ Info", "Clique em um bloco spawnado para deletÃ¡-lo!")
+                    end
+                end)
+
+                createNotification("Picareta equipada", "Clique em blocos spawnados para deletÃ¡-los!")
+            end
+        end)
+
+        deleteTool.Unequipped:Connect(function()
+            local args = {12780809235}
+            ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Wear"):InvokeServer(unpack(args))
+            createNotification("Picareta Guardada", "Tool desequipado! Visual restaurado.")
+        end)
+
+        deleteTool.Parent = LocalPlayer.Backpack
+
+        local function createSpawnTool(textureId, imageId, hasPhysics)
+            local tool = Instance.new("Tool")
+            tool.Name = ""
+            tool.TextureId = textureId
+            tool.CanBeDropped = false
+            tool.Parent = LocalPlayer.Backpack
+
+            local handle = Instance.new("Part")
+            handle.Name = "Handle"
+            handle.Size = Vector3.new(1.5, 1.5, 1.5)
+            handle.Anchored = false
+            handle.CanCollide = false
+            handle.Color = Color3.fromRGB(255, 255, 255)
+            handle.Parent = tool
+
+            for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
+                local decal = Instance.new("Decal")
+                decal.Texture = imageId
+                decal.Face = face
+                decal.Parent = handle
+            end
+
+            local mouse = LocalPlayer:GetMouse()
+
+            tool.Activated:Connect(function()
+                local pos = mouse.Hit.p
+                local part = Instance.new("Part")
+                part.Size = Vector3.new(3, 3, 3)
+                part.Anchored = not hasPhysics
+                part.Position = pos + Vector3.new(0, 1.5, 0)
+                part.Parent = workspace
+                if hasPhysics then
+                    part.CanCollide = true
+                    part.Name = "Bloco com FÃ­sica"
+                end
+                
+                for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
+                    local decal = Instance.new("Decal")
+                    decal.Texture = imageId
+                    decal.Face = face
+                    decal.Parent = part
+                end
+            end)
+        end
+
+        local function createSpawnToolWithDifferentTextures(textureId, sideImage, topImage)
+            local tool = Instance.new("Tool")
+            tool.Name = ""
+            tool.TextureId = textureId
+            tool.CanBeDropped = false
+            tool.Parent = LocalPlayer.Backpack
+
+            local handle = Instance.new("Part")
+            handle.Name = "Handle"
+            handle.Size = Vector3.new(1.5, 1.5, 1.5)
+            handle.Anchored = false
+            handle.CanCollide = false
+            handle.Color = Color3.fromRGB(255, 255, 255)
+            handle.Parent = tool
+
+            for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
+                local decal = Instance.new("Decal")
+                decal.Texture = sideImage
+                decal.Face = face
+                decal.Parent = handle
+            end
+
+            local mouse = LocalPlayer:GetMouse()
+
+            tool.Activated:Connect(function()
+                local pos = mouse.Hit.p
+                local part = Instance.new("Part")
+                part.Size = Vector3.new(3, 3, 3)
+                part.Anchored = true
+                part.Position = pos + Vector3.new(0, 1.5, 0)
+                part.Parent = workspace
+                
+                for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
+                    local decal = Instance.new("Decal")
+                    if face == Enum.NormalId.Top then
+                        decal.Texture = topImage
+                    else
+                        decal.Texture = sideImage
+                    end
+                    decal.Face = face
+                    decal.Parent = part
+                end
+            end)
+        end
+
+        createSpawnTool("rbxassetid://106513645844271", "rbxassetid://106513645844271", false)
+        createSpawnToolWithDifferentTextures("rbxassetid://9267155972", "rbxassetid://9267155972", "rbxassetid://9267183930")
+        createSpawnTool("rbxassetid://9359131807", "rbxassetid://9359131807", false)
+        createSpawnTool("rbxassetid://9277770677", "rbxassetid://9277770677", true)
+        createSpawnTool("rbxassetid://11547302007", "rbxassetid://11547302007", false)
+        createSpawnTool("rbxassetid://7341687607", "rbxassetid://7341687607", false)
+        createSpawnTool("rbxassetid://7696392982", "rbxassetid://7696392982", false)
+        createSpawnTool("rbxassetid://8677289915", "rbxassetid://8677289915", false)
+        createSpawnTool("rbxassetid://9184126359", "rbxassetid://9184126359", false)
+        createSpawnTool("rbxassetid://7901287342", "rbxassetid://7901287342", false)
+        createSpawnTool("rbxassetid://8677286748", "rbxassetid://8677286748", false)
+        createSpawnTool("rbxassetid://8677288274", "rbxassetid://8677288274", false)
+        createSpawnTool("rbxassetid://14934313194", "rbxassetid://14934313194", false)
+
+        local transparentTool = Instance.new("Tool")
+        transparentTool.Name = ""
+        transparentTool.TextureId = "rbxassetid://14934219909"
+        transparentTool.CanBeDropped = false
+        transparentTool.Parent = LocalPlayer.Backpack
+
+        local transparentHandle = Instance.new("Part")
+        transparentHandle.Name = "Handle"
+        transparentHandle.Size = Vector3.new(1.5, 1.5, 1.5)
+        transparentHandle.Anchored = false
+        transparentHandle.CanCollide = false
+        transparentHandle.Transparency = 1
+        transparentHandle.Parent = transparentTool
+
+        local transparentImage = "rbxassetid://14934219909"
+
+        for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
+            local decal = Instance.new("Decal")
+            decal.Texture = transparentImage
+            decal.Face = face
+            decal.Parent = transparentHandle
+        end
+
+        local transparentMouse = LocalPlayer:GetMouse()
+
+        transparentTool.Activated:Connect(function()
+            local pos = transparentMouse.Hit.p
+            local part = Instance.new("Part")
+            part.Size = Vector3.new(3, 3, 3)
+            part.Position = pos + Vector3.new(0, 1.5, 0)
+            part.Anchored = true
+            part.CanCollide = true   
+            part.Transparency = 1
+            part.Parent = workspace
+
+            for _, face in ipairs(Enum.NormalId:GetEnumItems()) do
+                local decal = Instance.new("Decal")
+                decal.Texture = transparentImage
+                decal.Face = face
+                decal.Parent = part
+            end
+        end)
+
+        createNotification("Minecraft FE", "Script carregado com sucesso! Ferramentas adicionadas ao inventÃ¡rio.")
+    end
+})
+
+
+Tab:AddParagraph({ "os scripts FE foi patched,ent so a skin que e FE e o martelo(ou outros equipamentos)" })
+
+
+Tab:AddButton({
+    Name = "Equipar Parte Selecionada",
+    Description = "Equipa apenas a parte escolhida no dropdown",
+    Callback = function()
+        local args = {
+            [1] = {
+                [1] = 0, -- Torso
+                [2] = 0, -- Right Arm
+                [3] = 0, -- Left Arm
+                [4] = 0, -- Right Leg
+                [5] = 0, -- Left Leg
+                [6] = 0  -- Head
+            }
+        }
+        
+        if _G.parteSelecionada == "Tronco" and _G.selectedParts.Torso then
+            args[1][1] = _G.selectedParts.Torso
+            print("Equipando Tronco: " .. _G.selectedParts.Torso)
+        elseif _G.parteSelecionada == "Braço Direito" and _G.selectedParts.BracoDireito then
+            args[1][2] = _G.selectedParts.BracoDireito
+            print("Equipando Braço Direito: " .. _G.selectedParts.BracoDireito)
+        elseif _G.parteSelecionada == "Braço Esquerdo" and _G.selectedParts.BracoEsquerdo then
+            args[1][3] = _G.selectedParts.BracoEsquerdo
+            print("Equipando Braço Esquerdo: " .. _G.selectedParts.BracoEsquerdo)
+        elseif _G.parteSelecionada == "Perna Direita" and _G.selectedParts.PernaDireita then
+            args[1][4] = _G.selectedParts.PernaDireita
+            print("Equipando Perna Direita: " .. _G.selectedParts.PernaDireita)
+        elseif _G.parteSelecionada == "Perna Esquerda" and _G.selectedParts.PernaEsquerda then
+            args[1][5] = _G.selectedParts.PernaEsquerda
+            print("Equipando Perna Esquerda: " .. _G.selectedParts.PernaEsquerda)
+        elseif _G.parteSelecionada == "Cabeça" and _G.selectedParts.Cabeca then
+            args[1][6] = _G.selectedParts.Cabeca
+            print("Equipando Cabeça: " .. _G.selectedParts.Cabeca)
+        else
+            print("Erro: " .. _G.parteSelecionada .. " esta vazia! Digite um ID primeiro.")
+            return
+        end
+        
+        pcall(function()
+            game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(unpack(args))
+        end)
+    end
+})
+
+Tab:AddButton({
+    Name = "Carregar Todas as Partes",
+    Description = "Equipa todas as partes digitadas de uma vez",
+    Callback = function()
+
+        local temAlgumaParteSelecionada = _G.selectedParts.Torso or _G.selectdParts.BracoDireito or 
+                                         _G.selectedParts.BracoEsquerdo or _G.selectedParts.PernaDireita or 
+                                         _G.selectedParts.PernaEsquerda or _G.selectedParts.Cabeca
+        
+        if not temAlgumaParteSelecionada then
+            print("Erro: Nenhuma parte foi selecionada! Digite pelo menos um ID.")
+            return
+        end
+        
+        local args = {
+            [1] = {
+                [1] = _G.selectedParts.Torso or 0,
+                [2] = _G.selectedParts.BracoDireito or 0,
+                [3] = _G.selectedParts.BracoEsquerdo or 0,
+                [4] = _G.selectedParts.PernaDireita or 0,
+                [5] = _G.selectedParts.PernaEsquerda or 0,
+                [6] = _G.selectedParts.Cabeca or 0
+            }
+        }
+        
+        if _G.selectedParts.Torso then print("Tronco: " .. _G.selectedParts.Torso) end
+        if _G.selectedParts.BracoDireito then print("Braço Direito: " .. _G.selectedParts.BracoDireito) end
+        if _G.selectedParts.BracoEsquerdo then print("Braço Esquerdo: " .. _G.selectedParts.BracoEsquerdo) end
+        if _G.selectedParts.PernaDireita then print("Perna Direita: " .. _G.selectedParts.PernaDireita) end
+        if _G.selectedParts.PernaEsquerda then print("Perna Esquerda: " .. _G.selectedParts.PernaEsquerda) end
+        if _G.selectedParts.Cabeca then print("Cabeça: " .. _G.selectedParts.Cabeca) end
+        
+        pcall(function()
+            game:GetService("ReplicatedStorage").Remotes.ChangeCharacterBody:InvokeServer(unpack(args))
+        end)
+    end
+})
+
+Tab:AddSection({ "Outros:" })
+
+
+Tab:AddButton({
+    Name = "Resetar Personagem",
+    Description = "Reset completo do personagem",
+    Callback = function()
+        pcall(function()
+            game:GetService("ReplicatedStorage").Remotes.ResetCharacterAppearance:FireServer()
+        end)
+        print("Personagem resetado completamente!")
+    end
+})
+
+        speeds = 1
+        
+        local speaker = game:GetService("Players").LocalPlayer
+        
+        local chr = game.Players.LocalPlayer.Character
+        local hum = chr and chr:FindFirstChildWhichIsA("Humanoid")
+        
+        nowe = false
+        
+        Frame.Active = true -- main = gui
+        Frame.Draggable = true
+        
+        onof.MouseButton1Down:connect(function()
+        
+            if nowe == true then
+                nowe = false
+        
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,true)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,true)
+                speaker.Character.Humanoid:ChangeState(Enum.HumanoidStateType.RunningNoPhysics)
+            else 
+                nowe = true
+        
+                for i = 1, speeds do
+                    spawn(function()
+        
+                        local hb = game:GetService("RunService").Heartbeat	
+        
+                        tpwalking = true
+                        local chr = game.Players.LocalPlayer.Character
+                        local hum = chr and chr:FindFirstChildWhichIsA("Humanoid")
+                        while tpwalking and hb:Wait() and chr and hum and hum.Parent do
+                            if hum.MoveDirection.Magnitude > 0 then
+                                chr:TranslateBy(hum.MoveDirection)
+                            end
+                        end
+        
+                    end)
+                end
+                game.Players.LocalPlayer.Character.Animate.Disabled = true
+                local Char = game.Players.LocalPlayer.Character
+                local Hum = Char:FindFirstChildOfClass("Humanoid") or Char:FindFirstChildOfClass("AnimationController")
+        
+                for i,v in next, Hum:GetPlayingAnimationTracks() do
+                    v:AdjustSpeed(0)
+                end
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Climbing,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.FallingDown,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Flying,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Freefall,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.GettingUp,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Jumping,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Landed,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Physics,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.PlatformStanding,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Ragdoll,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Running,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.RunningNoPhysics,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Seated,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.StrafingNoPhysics,false)
+                speaker.Character.Humanoid:SetStateEnabled(Enum.HumanoidStateType.Swimming,false)
+                speaker.Character.Humanoid:ChangeState(Enum.HumanoidStateType.Swimming)
+            end
+        
+            local plr = game.Players.LocalPlayer
+            local UpperTorso = plr.Character.LowerTorso
+            local flying = true
+            local deb = true
+            local ctrl = {f = 0, b = 0, l = 0, r = 0}
+            local lastctrl = {f = 0, b = 0, l = 0, r = 0}
+            local maxspeed = 50
+            local speed = 0
+        
+            local bg = Instance.new("BodyGyro", UpperTorso)
+            bg.P = 9e4
+            bg.maxTorque = Vector3.new(9e9, 9e9, 9e9)
+            bg.cframe = UpperTorso.CFrame
+            local bv = Instance.new("BodyVelocity", UpperTorso)
+            bv.velocity = Vector3.new(0,0.1,0)
+            bv.maxForce = Vector3.new(9e9, 9e9, 9e9)
+            if nowe == true then
+                plr.Character.Humanoid.PlatformStand = true
+            end
+            while nowe == true or game:GetService("Players").LocalPlayer.Character.Humanoid.Health == 0 do
+                wait()
+        
+                if ctrl.l + ctrl.r ~= 0 or ctrl.f + ctrl.b ~= 0 then
+                    speed = speed+.5+(speed/maxspeed)
+                    if speed > maxspeed then
+                        speed = maxspeed
+                    end
+                elseif not (ctrl.l + ctrl.r ~= 0 or ctrl.f + ctrl.b ~= 0) and speed ~= 0 then
+                    speed = speed-1
+                    if speed < 0 then
+                        speed = 0
+                    end
+                end
+                if (ctrl.l + ctrl.r) ~= 0 or (ctrl.f + ctrl.b) ~= 0 then
+                    bv.velocity = ((game.Workspace.CurrentCamera.CoordinateFrame.lookVector * (ctrl.f+ctrl.b)) + ((game.Workspace.CurrentCamera.CoordinateFrame * CFrame.new(ctrl.l+ctrl.r,(ctrl.f+ctrl.b)*.2,0).p) - game.Workspace.CurrentCamera.CoordinateFrame.p))*speed
+                    lastctrl = {f = ctrl.f, b = ctrl.b, l = ctrl.l, r = ctrl.r}
+                elseif (ctrl.l + ctrl.r) == 0 and (ctrl.f + ctrl.b) == 0 and speed ~= 0 then
+                    bv.velocity = ((game.Workspace.CurrentCamera.CoordinateFrame.lookVector * (lastctrl.f+lastctrl.b)) + ((game.Workspace.CurrentCamera.CoordinateFrame * CFrame.new(lastctrl.l+lastctrl.r,(lastctrl.f+lastctrl.b)*.2,0).p) - game.Workspace.CurrentCamera.CoordinateFrame.p))*speed
+                else
+                    bv.velocity = Vector3.new(0,0,0)
+                end
+        
+                bg.cframe = game.Workspace.CurrentCamera.CoordinateFrame * CFrame.Angles(-math.rad((ctrl.f+ctrl.b)*50*speed/maxspeed),0,0)
+            end
+            ctrl = {f = 0, b = 0, l = 0, r = 0}
+            lastctrl = {f = 0, b = 0, l = 0, r = 0}
+            speed = 0
+            bg:Destroy()
+            bv:Destroy()
+            plr.Character.Humanoid.PlatformStand = false
+            game.Players.LocalPlayer.Character.Animate.Disabled = false
+            tpwalking = false
+        
+        end)
+        
+        up.MouseButton1Down:connect(function()
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0,2,0)
+        end)
+        
+        down.MouseButton1Down:connect(function()
+            game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame = game.Players.LocalPlayer.Character.HumanoidRootPart.CFrame * CFrame.new(0,-2,0)
+        end)
+        
+        game:GetService("Players").LocalPlayer.CharacterAdded:Connect(function(char)
+            wait(0.7)
+            game.Players.LocalPlayer.Character.Humanoid.PlatformStand = false
+            game.Players.LocalPlayer.Character.Animate.Disabled = false
+        end)
+        
+        plus.MouseButton1Down:connect(function()
+            speeds = speeds + 1
+            speed.Text = speeds
+            if nowe == true then
+                tpwalking = false
+                for i = 1, speeds do
+                    spawn(function()
+                        local hb = game:GetService("RunService").Heartbeat	
+                        tpwalking = true
+                        local chr = game.Players.LocalPlayer.Character
+                        local hum = chr and chr:FindFirstChildWhichIsA("Humanoid")
+                        while tpwalking and hb:Wait() and chr and hum and hum.Parent do
+                            if hum.MoveDirection.Magnitude > 0 then
+                                chr:TranslateBy(hum.MoveDirection)
+                            end
+                        end
+                    end)
+                end
+            end
+        end)
+
+        mine.MouseButton1Down:connect(function()
+            if speeds == 1 then
+                speed.Text = 'can not be less than 1'
+                wait(1)
+                speed.Text = speeds
+            else
+                speeds = speeds - 1
+                speed.Text = speeds
+                if nowe == true then
+                    tpwalking = false
+                    for i = 1, speeds do
+                        spawn(function()
+                            local hb = game:GetService("RunService").Heartbeat	
+                            tpwalking = true
+                            local chr = game.Players.LocalPlayer.Character
+                            local hum = chr and chr:FindFirstChildWhichIsA("Humanoid")
+                            while tpwalking and hb:Wait() and chr and hum and hum.Parent do
+                                if hum.MoveDirection.Magnitude > 0 then
+                                    chr:TranslateBy(hum.MoveDirection)
+                                end
+                            end
+                        end)
+                    end
+                end
+            end
+        end)
+    end
+})
